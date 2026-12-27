@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroTrap — On-Device APK &amp; Scam Shield</title>
+  <meta name="description" content="Verify suspicious WhatsApp APK files, fake bank KYC SMS, traffic challan and gift links instantly in English, Hindi, and Marathi. 100% on-device private scan." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="shield" aria-hidden="true">&#128737;</div>
+        <div>
+          <span class="brand-name">ZeroTrap</span>
+          <span class="brand-tag">THREAT LABS</span>
+        </div>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button id="btn-en" class="lang-btn active" type="button" onclick="setLanguage('en')">EN</button>
+        <button id="btn-hi" class="lang-btn" type="button" onclick="setLanguage('hi')">हिंदी</button>
+        <button id="btn-mr" class="lang-btn" type="button" onclick="setLanguage('mr')">मराठी</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badges-row">
+        <span class="pill" data-i18n="pill">100% On-Device Zero-Knowledge Scan</span>
+        <span class="pill pill-dim">Client-Side Heuristic Engine</span>
+      </div>
+      <h1 data-i18n="heroTitle">Detect WhatsApp APK &amp; Phishing Scams Instantly</h1>
+      <p data-i18n="heroSub">Paste any suspicious SMS, link, or inspect a downloaded file — verify in 2 seconds before opening or installing.</p>
+    </section>
+
+    <main class="card">
+      <div class="tabs" role="tablist">
+        <button id="tab-msg" class="tab-btn active" type="button" role="tab" onclick="switchTab('msg')" data-i18n="tabMsg">Message / Link Check</button>
+        <button id="tab-file" class="tab-btn" type="button" role="tab" onclick="switchTab('file')" data-i18n="tabFile">Inspect Downloaded File</button>
+      </div>
+
+      <!-- Mode 1: Message / Link / Filename Checker -->
+      <div id="panel-msg" class="panel active">
+        <label for="userInput" data-i18n="inputLabel">Paste suspicious message, link, or filename:</label>
+        <textarea id="userInput"></textarea>
+
+        <div class="samples">
+          <button class="chip" type="button" onclick="fillSample('apk')" data-i18n="sampleApk">Test: New Year / Wedding APK</button>
+          <button class="chip" type="button" onclick="fillSample('kyc')" data-i18n="sampleKyc">Test: Fake Bank KYC</button>
+          <button class="chip" type="button" onclick="fillSample('safe')" data-i18n="sampleSafe">Test: Safe Message</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" onclick="analyzeText(false)" data-i18n="checkBtn">Scan Safety Now</button>
+          <button class="btn btn-ghost" type="button" onclick="clearAll()" data-i18n="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <!-- Mode 2: Local File Header / APK Disguise Inspector -->
+      <div id="panel-file" class="panel">
+        <label for="fileInput" data-i18n="fileLabel">Select a WhatsApp or downloaded file to inspect (file is never uploaded):</label>
+        <label class="dropzone" for="fileInput">
+          <input id="fileInput" type="file" onchange="inspectLocalFile(this.files[0])" />
+          <div class="drop-icon" aria-hidden="true">&#128269;</div>
+          <div class="drop-title" data-i18n="fileDropTitle">Tap to choose file (.apk, .pdf, .jpg, etc.)</div>
+          <div class="drop-sub" data-i18n="fileDropSub">Checks real file signature &amp; hidden .apk extensions locally in browser</div>
+        </label>
+        <p class="privacy-note" data-i18n="filePrivacy">&#128274; Zero upload: Only the first 16 bytes of the file header are read locally on your device.</p>
+      </div>
+
+      <p class="privacy-note" data-i18n="privacyNote">&#128274; Nothing leaves your device. All threat analysis runs locally inside your browser.</p>
+    </main>
+
+    <!-- Scan Result Output -->
+    <section id="resultCard" class="card result" aria-live="polite">
+      <div class="res-head">
+        <span id="riskBadge" class="badge">HIGH RISK</span>
+        <span id="riskScore" class="score">Risk Score: 0/100</span>
+      </div>
+      <div id="verdictText" class="verdict"></div>
+      <ul id="reasonsList" class="reasons"></ul>
+      <div id="actionAdvice" class="action-box"></div>
+
+      <div class="share-row">
+        <button class="btn btn-voice" type="button" onclick="speakWarning()" data-i18n="voiceBtn">&#128266; Play Voice Alert</button>
+        <button class="btn btn-wa" type="button" onclick="shareWhatsApp()" data-i18n="waBtn">Alert Family on WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- Phase 2 Android Beta Collector -->
+    <section class="card beta-card">
+      <div class="beta-eyebrow">PHASE 2 • ANDROID PLAY STORE EARLY ACCESS</div>
+      <h2 data-i18n="betaTitle">ZeroTrap Auto-Guard Android App Coming Soon</h2>
+      <p data-i18n="betaSub">Protect parents and family automatically without copy-pasting every message:</p>
+      <ul class="beta-list">
+        <li data-i18n="betaItem1">&#10004; Instant Red Alert + Voice Warning the second an .apk arrives on WhatsApp</li>
+        <li data-i18n="betaItem2">&#10004; 1-tap scanner for hidden spyware, sideloaded apps &amp; OTP-reading permissions</li>
+        <li data-i18n="betaItem3">&#10004; Zero login, zero OTP, 100% private on-device engine</li>
+      </ul>
+      <!-- Apne Google Form ka link neeche href me replace karein -->
+      <a class="btn btn-beta" href="https://YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener" data-i18n="betaCta">
+        Join Free Android Beta Tester List
+      </a>
+    </section>
+
+    <footer>
+      <p id="footerText"></p>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="privacyLink">Zero-Knowledge Privacy Policy</a>
+        <span>•</span>
+        <span>ZeroTrap On-Device Engine v1.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/scanner.js"></script>
+</body>
+</html>
